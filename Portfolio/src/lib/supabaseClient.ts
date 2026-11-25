@@ -1,19 +1,20 @@
-import { createClient } from "@supabase/supabase-js"
+import { createClient, type SupabaseClient } from "@supabase/supabase-js"
+import type { ContactMessagesDatabase } from "../types/contactForm.types"
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_Url
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 
-let supabaseClient: ReturnType<typeof createClient> | undefined
+let supabaseClient: SupabaseClient<ContactMessagesDatabase> | undefined
 
 export const getSupabaseClient = () => {
     if (!supabaseUrl || !supabaseKey) {
         throw new Error(
-            "Supabase configuration is missing. Set VITE_SUPABASE_Url and VITE_SUPABASE_PUBLISHABLE_KEY."
+            "Supabase configuration is missing. Set VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY."
         )
     }
 
     if (!supabaseClient) {
-        supabaseClient = createClient(supabaseUrl, supabaseKey)
+        supabaseClient = createClient<ContactMessagesDatabase>(supabaseUrl, supabaseKey)
     }
 
     return supabaseClient

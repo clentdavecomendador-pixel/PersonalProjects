@@ -51,7 +51,6 @@ export const NavbarStyled = styled.nav`
 
                 &.active{
                  color: #D8B978;
-                 transform: scale(1.2);
                 }
             }
         }

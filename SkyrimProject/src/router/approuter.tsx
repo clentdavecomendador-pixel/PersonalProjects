@@ -9,7 +9,7 @@ export const AppRouter = () => {
         <Routes>
             <Route index element={<HomePage />} />
             <Route path="/map" element={<Map />} />
-            <Route path ="/locations" element={<Locations />} />
+            <Route path="/locations/:cityId?" element={<Locations />} />
             <Route path="/lore" element={<Lore />} />
         </Routes>
     )
